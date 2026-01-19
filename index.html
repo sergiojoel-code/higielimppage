@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda Classic - Tu E-commerce</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --green-whatsapp: #25D366;
+      --light: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacC, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--light);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .cart {
+      font-size: 1.5rem;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart span {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--secondary);
+      color: white;
+      font-size: 0.7rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.8rem;
+      justify-content: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    /* Productos */
+    .products-section {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      height: 2.6em;
+      overflow: hidden;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin: 0.8rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* BOTÓN FLOTANTE WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 9999;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      background-color: var(--green-whatsapp);
+      color: white;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp-float i {
+      font-size: 38px;
+    }
+
+    @media (max-width: 768px) {
+      .whatsapp-float a {
+        width: 60px;
+        height: 60px;
+      }
+      .whatsapp-float i {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Tienda Classic</div>
+      <div class="cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span>0</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Categorías</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Productos -->
+  <section class="products-section">
+    <h1>Nuestros Productos Destacados</h1>
+
+    <div class="products-grid">
+      <!-- Producto 1 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Producto 1" class="product-img">
+        <div class="product-info">
+          <h3 class="product-title">Reloj Smart Premium</h3>
+          <p class="product-price">$89.990</p>
+          <button class="btn">Agregar al carrito</button>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Producto 2" class="product-img">
+        <div class="product-info">
+          <h3 class="product-title">Zapatillas Deportivas Pro</h3>
+          <p class="product-price">$59.990</p>
+          <button class="btn">Agregar al carrito</button>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Producto 3" class="product-img">
+        <div class="product-info">
+          <h3 class="product-title">Auriculares Inalámbricos</h3>
+          <p class="product-price">$39.990</p>
+          <button class="btn">Agregar al carrito</button>
+        </div>
+      </div>
+
+      <!-- Puedes agregar 3-9 productos más aquí -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Tienda Classic - Todos los derechos reservados</p>
+    <p>Envíos a todo el país | Atención por WhatsApp</p>
+  </footer>
+
+  <!-- BOTÓN WHATSAPP -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/5491123456789?text=¡Hola!%20Estoy%20viendo%20la%20tienda%20y%20tengo%20una%20consulta..." target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <script>
+    // Pequeño script para simular carrito (solo ejemplo visual)
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cartCount = document.querySelector('.cart span');
+        let current = parseInt(cartCount.textContent);
+        cartCount.textContent = current + 1;
+        alert('¡Producto agregado al carrito!');
+      });
+    });
+  </script>
+</body>
+</html>
